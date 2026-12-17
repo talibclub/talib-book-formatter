@@ -25,14 +25,12 @@ services:
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
     envVars:
-      - key: VITE_API_URL
-        fromService:
-          name: talib-club-formatter-api
-          type: web
-          envVarKey: RENDER_EXTERNAL_URL
       - key: VITE_ADMIN_AUTH_REQUIRED
         value: "true"
     routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://talib-club-formatter-api.onrender.com/*
       - type: rewrite
         source: /*
         destination: /index.html

@@ -1,0 +1,412 @@
+{
+  "classic_scholarly": {
+    "label": "วิชาการคลาสสิก",
+    "description": "เหมาะสำหรับงานฟิกฮฺ อากีดะฮฺ และตอบโต้ข้อคลางแคลงใจ",
+    "heading_1": {
+      "align": "center",
+      "size_pt": 20,
+      "bold": true,
+      "decoration": "none",
+      "space_before_pt": 16,
+      "space_after_pt": 6,
+      "keep_next": true
+    },
+    "heading_2": {
+      "align": "left",
+      "size_pt": 17,
+      "bold": true,
+      "space_before_pt": 11,
+      "space_after_pt": 4,
+      "keep_next": true
+    },
+    "quote_wahy": {
+      "style": "bold_nobox",
+      "size_pt": 15,
+      "arabic_size_pt": 16,
+      "source_align": "right",
+      "source_size_pt": 14,
+      "source_italic": true
+    },
+    "quote_general": {
+      "style": "thin_left_bar",
+      "indent_left_cm": 0.7,
+      "indent_right_cm": 0.4,
+      "border_color": "#CCCCCC",
+      "bold": false
+    },
+    "book_title_style": "italic",
+    "person_name_nbsp": true,
+    "honorific_size_pt": 14,
+    "paragraph_rhythm": {
+      "mode": "first_line_indent",
+      "first_line_cm": 0.75,
+      "space_after_pt": 2,
+      "line_spacing": 1.18
+    },
+    "colors": {
+      "canva_accent": "#1B4332",
+      "print_accent": "#222222",
+      "muted": "#4A4A4A"
+    }
+  },
+  "clean_monograph": {
+    "label": "หนังสือแปลสมัยใหม่",
+    "description": "เหมาะสำหรับหนังสือแปลขนาดยาวที่เน้นความลื่นไหลในการอ่าน",
+    "heading_1": {
+      "align": "left",
+      "size_pt": 20,
+      "bold": true,
+      "decoration": "chapter_label",
+      "space_before_pt": 18,
+      "space_after_pt": 6,
+      "keep_next": true
+    },
+    "heading_2": {
+      "align": "left",
+      "size_pt": 17,
+      "bold": true,
+      "space_before_pt": 11,
+      "space_after_pt": 4,
+      "keep_next": true
+    },
+    "quote_wahy": {
+      "style": "thin_left_bar",
+      "size_pt": 15,
+      "arabic_size_pt": 16,
+      "indent_left_cm": 0.6,
+      "indent_right_cm": 0.6,
+      "border_color": "#666666",
+      "bold": false,
+      "source_align": "right",
+      "source_size_pt": 14,
+      "source_italic": false
+    },
+    "quote_general": {
+      "style": "indent_nobar",
+      "indent_left_cm": 0.7,
+      "indent_right_cm": 0.5,
+      "bold": false
+    },
+    "book_title_style": "italic",
+    "person_name_nbsp": true,
+    "honorific_size_pt": 14,
+    "paragraph_rhythm": {
+      "mode": "first_line_indent",
+      "first_line_cm": 0.75,
+      "space_after_pt": 0,
+      "line_spacing": 1.15
+    },
+    "colors": {
+      "canva_accent": "#2D3748",
+      "print_accent": "#333333",
+      "muted": "#555555"
+    }
+  },
+  "minimal_lecture": {
+    "label": "บรรยายและถอดเสียง",
+    "description": "เหมาะสำหรับเล่มเล็กถอดเสียงบรรยาย เน้นเรียบสะอาดและคงหัวข้อกึ่งกลาง",
+    "heading_1": {
+      "align": "center",
+      "size_pt": 20,
+      "bold": true,
+      "decoration": "none",
+      "space_before_pt": 18,
+      "space_after_pt": 6,
+      "keep_next": true
+    },
+    "heading_2": {
+      "align": "center",
+      "size_pt": 17,
+      "bold": true,
+      "space_before_pt": 12,
+      "space_after_pt": 4,
+      "keep_next": true
+    },
+    "quote_wahy": {
+      "style": "bold_nobox",
+      "size_pt": 15,
+      "arabic_size_pt": 16,
+      "source_align": "right",
+      "source_size_pt": 14,
+      "source_italic": false
+    },
+    "quote_general": {
+      "style": "indent_nobar",
+      "indent_left_cm": 0.6,
+      "indent_right_cm": 0.4,
+      "bold": false
+    },
+    "book_title_style": "quotes",
+    "person_name_nbsp": true,
+    "honorific_size_pt": 15,
+    "paragraph_rhythm": {
+      "mode": "spaced_paragraphs",
+      "first_line_cm": 0,
+      "space_after_pt": 5,
+      "line_spacing": 1.17
+    },
+    "colors": {
+      "canva_accent": "#111111",
+      "print_accent": "#111111",
+      "muted": "#555555"
+    }
+  },
+  "qa_booklet": {
+    "label": "คู่มือถาม-ตอบ",
+    "description": "เหมาะสำหรับคู่มือ Q&A ฟัตวา หรือวารสารสรุปประเด็น",
+    "heading_1": {
+      "align": "left",
+      "size_pt": 20,
+      "bold": true,
+      "decoration": "subtle_band",
+      "band_fill": "#F2F2F2",
+      "space_before_pt": 14,
+      "space_after_pt": 6,
+      "keep_next": true
+    },
+    "heading_2": {
+      "align": "left",
+      "size_pt": 15.5,
+      "bold": true,
+      "space_before_pt": 9,
+      "space_after_pt": 3,
+      "keep_next": true
+    },
+    "quote_wahy": {
+      "style": "soft_box",
+      "size_pt": 15,
+      "arabic_size_pt": 16,
+      "fill": "#F5F5F5",
+      "border_color": "#BBBBBB",
+      "source_align": "right",
+      "source_size_pt": 14,
+      "source_italic": true
+    },
+    "quote_general": {
+      "style": "thin_left_bar",
+      "indent_left_cm": 0.6,
+      "indent_right_cm": 0.4,
+      "border_color": "#CCCCCC",
+      "bold": false
+    },
+    "book_title_style": "italic",
+    "person_name_nbsp": true,
+    "honorific_size_pt": 14,
+    "paragraph_rhythm": {
+      "mode": "spaced_paragraphs",
+      "first_line_cm": 0,
+      "space_after_pt": 4,
+      "line_spacing": 1.15
+    },
+    "colors": {
+      "canva_accent": "#2F4F4F",
+      "print_accent": "#2D3748",
+      "muted": "#555555"
+    }
+  },
+  "literary_narrative": {
+    "label": "เรื่องเล่าและชีวประวัติ",
+    "description": "เหมาะกับเรื่องเล่า ชีวประวัติ และงานเขียนอ่านต่อเนื่อง",
+    "heading_1": {
+      "align": "center",
+      "size_pt": 21,
+      "bold": true,
+      "decoration": "none",
+      "space_before_pt": 22,
+      "space_after_pt": 10,
+      "keep_next": true
+    },
+    "heading_2": {
+      "align": "left",
+      "size_pt": 16,
+      "bold": true,
+      "space_before_pt": 14,
+      "space_after_pt": 6,
+      "keep_next": true
+    },
+    "quote_wahy": {
+      "style": "thin_left_bar",
+      "size_pt": 15,
+      "arabic_size_pt": 16,
+      "indent_left_cm": 0.6,
+      "indent_right_cm": 0.6,
+      "border_color": "#666666",
+      "bold": false,
+      "source_align": "right",
+      "source_size_pt": 14,
+      "source_italic": false
+    },
+    "quote_general": {
+      "style": "indent_nobar",
+      "indent_left_cm": 0.7,
+      "indent_right_cm": 0.5,
+      "bold": false
+    },
+    "book_title_style": "italic",
+    "person_name_nbsp": true,
+    "honorific_size_pt": 14,
+    "paragraph_rhythm": {
+      "mode": "first_line_indent",
+      "first_line_cm": 0.8,
+      "space_after_pt": 3,
+      "line_spacing": 1.22
+    },
+    "colors": {
+      "canva_accent": "#2D3748",
+      "print_accent": "#333333",
+      "muted": "#555555"
+    }
+  },
+  "arabic_study": {
+    "label": "อาหรับและศาสนศึกษา",
+    "description": "แยกข้อความอาหรับ คำแปล และคำอธิบายให้อ่านชัด",
+    "heading_1": {
+      "align": "center",
+      "size_pt": 20,
+      "bold": true,
+      "decoration": "none",
+      "space_before_pt": 18,
+      "space_after_pt": 8,
+      "keep_next": true
+    },
+    "heading_2": {
+      "align": "right",
+      "size_pt": 17,
+      "bold": true,
+      "space_before_pt": 12,
+      "space_after_pt": 5,
+      "keep_next": true
+    },
+    "quote_wahy": {
+      "style": "soft_box",
+      "size_pt": 15,
+      "arabic_size_pt": 18,
+      "fill": "#F5F7F3",
+      "border_color": "#AAB7AA",
+      "source_align": "right",
+      "source_size_pt": 14,
+      "source_italic": true
+    },
+    "quote_general": {
+      "style": "thin_left_bar",
+      "indent_left_cm": 0.7,
+      "indent_right_cm": 0.4,
+      "border_color": "#CCCCCC",
+      "bold": false
+    },
+    "book_title_style": "italic",
+    "person_name_nbsp": true,
+    "honorific_size_pt": 14,
+    "paragraph_rhythm": {
+      "mode": "spaced_paragraphs",
+      "first_line_cm": 0,
+      "space_after_pt": 4,
+      "line_spacing": 1.2
+    },
+    "colors": {
+      "canva_accent": "#1B4332",
+      "print_accent": "#222222",
+      "muted": "#4A4A4A"
+    }
+  },
+  "practical_handbook": {
+    "label": "คู่มือใช้งาน",
+    "description": "จัดขั้นตอน รายการ และคำเตือนให้อ่านเป็นลำดับ",
+    "heading_1": {
+      "align": "left",
+      "size_pt": 19,
+      "bold": true,
+      "decoration": "subtle_band",
+      "band_fill": "#EAF0EC",
+      "space_before_pt": 14,
+      "space_after_pt": 6,
+      "keep_next": true
+    },
+    "heading_2": {
+      "align": "left",
+      "size_pt": 16,
+      "bold": true,
+      "space_before_pt": 9,
+      "space_after_pt": 3,
+      "keep_next": true
+    },
+    "quote_wahy": {
+      "style": "indent_nobar",
+      "size_pt": 15,
+      "arabic_size_pt": 16,
+      "source_align": "right",
+      "source_size_pt": 14,
+      "source_italic": false
+    },
+    "quote_general": {
+      "style": "thin_left_bar",
+      "indent_left_cm": 0.6,
+      "indent_right_cm": 0.4,
+      "border_color": "#CCCCCC",
+      "bold": false
+    },
+    "book_title_style": "italic",
+    "person_name_nbsp": true,
+    "honorific_size_pt": 14,
+    "paragraph_rhythm": {
+      "mode": "spaced_paragraphs",
+      "first_line_cm": 0,
+      "space_after_pt": 3,
+      "line_spacing": 1.15
+    },
+    "colors": {
+      "canva_accent": "#2F4F4F",
+      "print_accent": "#2D3748",
+      "muted": "#555555"
+    }
+  },
+  "essay_collection": {
+    "label": "บทความและข้อคิด",
+    "description": "รูปแบบโปร่งสบายสำหรับบทความสั้นและรวมข้อคิด",
+    "heading_1": {
+      "align": "center",
+      "size_pt": 19,
+      "bold": true,
+      "decoration": "none",
+      "space_before_pt": 18,
+      "space_after_pt": 8,
+      "keep_next": true
+    },
+    "heading_2": {
+      "align": "left",
+      "size_pt": 16,
+      "bold": true,
+      "space_before_pt": 12,
+      "space_after_pt": 5,
+      "keep_next": true
+    },
+    "quote_wahy": {
+      "style": "thin_left_bar",
+      "size_pt": 15,
+      "arabic_size_pt": 16,
+      "source_align": "right",
+      "source_size_pt": 14,
+      "source_italic": false
+    },
+    "quote_general": {
+      "style": "indent_nobar",
+      "indent_left_cm": 0.6,
+      "indent_right_cm": 0.4,
+      "bold": false
+    },
+    "book_title_style": "quotes",
+    "person_name_nbsp": true,
+    "honorific_size_pt": 15,
+    "paragraph_rhythm": {
+      "mode": "spaced_paragraphs",
+      "first_line_cm": 0,
+      "space_after_pt": 6,
+      "line_spacing": 1.2
+    },
+    "colors": {
+      "canva_accent": "#111111",
+      "print_accent": "#111111",
+      "muted": "#555555"
+    }
+  }
+}

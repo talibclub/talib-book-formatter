@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+node_modules/
+frontend/dist/
+work/
+outputs/
+*.docx
+*.zip
+!frontend/public/sample.docx
+.pytest_cache/
+.ruff_cache/
+*.log

@@ -1,0 +1,11 @@
+.git
+.gitignore
+**/node_modules
+**/dist
+**/__pycache__
+**/*.pyc
+work
+outputs
+**/*.docx
+**/*.zip
+**/.env*

@@ -130,6 +130,9 @@ export default function App() {
   async function download(target = 'all') {
     if (!file || busy) return;
     setBusy(true); setDone(false); setNotice('กำลังจัดหน้าและเตรียมไฟล์…');
+    const waitingTimer = setTimeout(() => {
+      setNotice('เซิร์ฟเวอร์อาจกำลังเริ่มทำงาน การตอบกลับครั้งแรกอาจใช้เวลาประมาณ 1 นาที กรุณารอสักครู่…');
+    }, 5000);
     try {
       const fd = new FormData(); fd.append('file', file);
       fd.append('config', JSON.stringify({ ...meta, template, templateConfig: design, componentOverrides: design, blockOverrides, mirror, margins: { canva: margins.canva || editions[0].m, spine: margins.spine || editions[1].m, saddle: margins.saddle || editions[2].m } }));
@@ -139,7 +142,7 @@ export default function App() {
       link.href = href; link.download = target === 'all' ? 'Talib-Club-หนังสือทั้งสามรูปแบบ.zip' : `${meta.title || 'หนังสือ'}_${target}.docx`; link.click();
       setTimeout(() => URL.revokeObjectURL(href), 1000); setDone(true); setNotice('จัดหน้าเรียบร้อย ไฟล์พร้อมใช้งาน');
     } catch (error) { setNotice(`ส่งออกไม่สำเร็จ: ${error.message} · ตรวจว่า backend ยังเปิดอยู่`); }
-    finally { setBusy(false); }
+    finally { clearTimeout(waitingTimer); setBusy(false); }
   }
 
   async function loadSample() {

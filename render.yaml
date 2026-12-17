@@ -25,6 +25,8 @@ services:
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
     envVars:
+      - key: VITE_API_URL
+        value: /api
       - key: VITE_ADMIN_AUTH_REQUIRED
         value: "true"
     routes:

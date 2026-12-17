@@ -354,7 +354,7 @@ def configure_toc_styles(doc,right_pos):
         fmt.space_before=Pt(0); fmt.space_after=Pt(2); fmt.line_spacing=1.0
         fmt.keep_together=True
         tabs=fmt.tab_stops
-        for old in list(tabs): tabs.remove(old._element)
+        tabs.clear_all()
         tabs.add_tab_stop(Twips(right_pos),WD_TAB_ALIGNMENT.RIGHT,WD_TAB_LEADER.DOTS)
 
 def collapse_boundary_spaces(p):

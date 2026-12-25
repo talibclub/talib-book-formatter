@@ -68,10 +68,29 @@ def verify(path: Path, profile: str|None=None) -> list[str]:
                 if bg is None or bg.get(f'{{{W}}}color')!='F5F5F3': errors.append('Canva page background is not F5F5F3')
                 if settings.find(f'{{{W}}}mirrorMargins') is not None or settings.find(f'{{{W}}}bookFoldPrinting') is not None or settings.find(f'{{{W}}}evenAndOddHeaders') is not None: errors.append('Canva profile contains print settings')
                 if root.xpath('.//w:sectPr/w:headerReference|.//w:sectPr/w:footerReference',namespaces=NS): errors.append('Canva profile contains section header/footer references')
-            if profile=='saddle':
-                if settings.find(f'{{{W}}}bookFoldPrinting') is None: errors.append('Saddle profile lacks bookFoldPrinting')
-                if settings.find(f'{{{W}}}mirrorMargins') is None: errors.append('Saddle profile lacks mirrorMargins')
-            if profile in ('spine','saddle') and settings.find(f'{{{W}}}evenAndOddHeaders') is None: errors.append('Print profile lacks evenAndOddHeaders')
+            if profile in ('spine','saddle'):
+                if settings.find(f'{{{W}}}bookFoldPrinting') is None: errors.append(f'{profile} profile lacks bookFoldPrinting')
+                if settings.find(f'{{{W}}}mirrorMargins') is not None: errors.append(f'{profile} profile should use bookFoldPrinting, not mirrorMargins')
+                if settings.find(f'{{{W}}}evenAndOddHeaders') is None: errors.append('Print profile lacks evenAndOddHeaders')
+                rel_map={x.get('Id'):x.get('Target') for x in rels}
+                for sect in root.xpath('.//w:sectPr',namespaces=NS):
+                    size=sect.find(f'{{{W}}}pgSz')
+                    if size is not None and size.get(f'{{{W}}}orient')!='landscape':
+                        errors.append(f'{profile} section pgSz lacks landscape orientation for book fold')
+                    for ref in sect.findall(f'{{{W}}}footerReference'):
+                        ftype=ref.get(f'{{{W}}}type','default')
+                        rid=ref.get(f'{{{R}}}id')
+                        target=rel_map.get(rid,'')
+                        part=f'word/{target.lstrip("/")}' if target and not target.startswith('word/') else target
+                        if part in names:
+                            froot=etree.fromstring(z.read(part))
+                            txt=''.join(froot.xpath('.//w:t/text()',namespaces=NS)).strip()
+                            if not txt: continue
+                            jcs=[jc.get(f'{{{W}}}val') for jc in froot.xpath('.//w:pPr/w:jc',namespaces=NS)]
+                            if ftype=='default' and 'right' not in jcs:
+                                errors.append('Odd page footer is not right-aligned (outside/opening edge)')
+                            if ftype=='even' and 'left' not in jcs:
+                                errors.append('Even page footer is not left-aligned (outside/opening edge)')
             refs={int(x.get(f'{{{W}}}id')) for x in root.xpath('.//w:footnoteReference',namespaces=NS)}
             if refs:
                 if 'word/footnotes.xml' not in names: errors.append('Footnote references exist without word/footnotes.xml')

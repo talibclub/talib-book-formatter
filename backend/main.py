@@ -679,6 +679,12 @@ def process_native_footnotes(docx_bytes,template):
 
 def set_page(section, edition, cfg):
     section.page_width=Twips(8391); section.page_height=Twips(11906)
+    pg_sz=section._sectPr.find(qn('w:pgSz'))
+    if pg_sz is not None:
+        if edition in ('spine','saddle') and cfg.get('bookFold', True):
+            pg_sz.set(qn('w:orient'),'landscape')
+        else:
+            pg_sz.attrib.pop(qn('w:orient'),None)
     defaults={'canva':(2.54,2.54,2.54,2.54),'spine':(2.54,2.54,3,2.8),'saddle':(2.54,2.54,2.54,1)}
     top,bottom,left,right=defaults[edition]
     if edition in cfg.get('margins',{}): top,bottom,left,right=cfg['margins'][edition]
@@ -687,28 +693,28 @@ def set_page(section, edition, cfg):
     section.gutter=Twips(0)
     section.header_distance=Cm(1.25); section.footer_distance=Cm(1.25)
 
-def setup_settings(doc, edition, mirror):
+def setup_settings(doc, edition, book_fold=True):
     settings=doc.settings._element
     for tag in ('mirrorMargins','bookFoldPrinting','evenAndOddHeaders','displayBackgroundShape'):
         for el in settings.findall(qn('w:'+tag)): settings.remove(el)
     if edition in ('spine','saddle'):
-        if mirror: settings.append(OxmlElement('w:mirrorMargins'))
+        if book_fold: settings.append(OxmlElement('w:bookFoldPrinting'))
         settings.append(OxmlElement('w:evenAndOddHeaders'))
-    if edition=='saddle': settings.append(OxmlElement('w:bookFoldPrinting'))
     if edition=='canva': settings.append(OxmlElement('w:displayBackgroundShape'))
 
 def _footer_title(footer, odd):
     for p in footer.paragraphs:
         text=p.text.strip()
-        if odd: text=re.sub(r'^\s*\d+\s*[|｜]\s*','',text)
-        else: text=re.sub(r'\s*[|｜]\s*\d+\s*$','',text)
+        text=re.sub(r'^\s*\d+\s*[|｜]\s*','',text)
+        text=re.sub(r'\s*[|｜]\s*\d+\s*$','',text)
         if text.strip(): return text.strip()
     return ''
 
 def setup_header_footer(doc, edition, cfg):
     source=doc.sections[-1]
-    odd_title=cfg.get('oddFooter') or _footer_title(source.footer,True) or cfg.get('title') or 'Talib Club'
-    even_title=cfg.get('evenFooter') or _footer_title(source.even_page_footer,False) or cfg.get('title') or 'Talib Club'
+    base_footer=(cfg.get('footerText') or '').strip()
+    odd_title=(cfg.get('oddFooter') or '').strip() or base_footer or _footer_title(source.footer,True) or (cfg.get('title') or '').strip() or 'Talib Club'
+    even_title=(cfg.get('evenFooter') or '').strip() or base_footer or _footer_title(source.even_page_footer,False) or (cfg.get('title') or '').strip() or 'Talib Club'
     for sec in doc.sections:
         sec.header.is_linked_to_previous=False; sec.footer.is_linked_to_previous=False
         sec.header.paragraphs[0].text=''; sec.footer.paragraphs[0].text=''
@@ -720,15 +726,18 @@ def setup_header_footer(doc, edition, cfg):
         # Keep a blank first/front-matter section when the manuscript already has one.
         if len(doc.sections)>1 and index==0:
             continue
-        for p,text,align in [(sec.footer.paragraphs[0],f"{odd_title} | ",'left'),(sec.even_page_footer.paragraphs[0],f"{even_title} | ",'right')]:
+        # Odd pages (right-hand page): outside/opening edge is RIGHT -> "ข้อความ | เลขหน้า"
+        # Even pages (left-hand page): outside/opening edge is LEFT -> "เลขหน้า | ข้อความ"
+        for p,title_text,align in [(sec.footer.paragraphs[0],odd_title,'right'),(sec.even_page_footer.paragraphs[0],even_title,'left')]:
             set_jc(p,align)
-            if align=='left':
-                add_field(p,'PAGE'); p.add_run(' | ')
-                rr=p.add_run(text.split(' | ')[0]); set_font(rr,15)
+            if align=='right':
+                rr=p.add_run(f"{title_text} | "); set_font(rr,15)
+                add_field(p,'PAGE')
             else:
-                rr=p.add_run(text); set_font(rr,15); add_field(p,'PAGE')
+                add_field(p,'PAGE')
+                rr=p.add_run(f" | {title_text}"); set_font(rr,15)
             for run in p.runs:
-                run.font.color.rgb=__import__('docx').shared.RGBColor(127,127,127)
+                run.font.color.rgb=RGBColor(127,127,127)
         if index>0 or len(doc.sections)==1:
             sectpr=sec._sectPr
             pg=sectpr.find(qn('w:pgNumType'))
@@ -769,7 +778,7 @@ def format_docx(raw, edition, cfg):
     for key,value in cfg.get('componentOverrides',{}).items():
         if isinstance(value,dict) and isinstance(template.get(key),dict): template[key].update(value)
         elif key in template: template[key]=value
-    setup_settings(doc,edition,cfg.get('mirror',True))
+    setup_settings(doc,edition,cfg.get('bookFold',True))
     for style in doc.styles:
         try: set_style_font(style,15,style.font.bold)
         except Exception: continue
@@ -941,9 +950,15 @@ async def inspect_file(file: UploadFile=File(...)):
     except Exception as e: raise HTTPException(400,f'Could not open DOCX: {e}')
     return {'blocks':classify_document(doc),'types':list(BLOCK_TYPES),'metadata':detect_metadata(doc)}
 
+def _require_footer_text(cfg, editions):
+    if any(e in ('spine','saddle') for e in editions):
+        has_footer=any((cfg.get(k) or '').strip() for k in ('footerText','oddFooter','evenFooter'))
+        if not has_footer:
+            raise HTTPException(400,'กรุณากรอกข้อความก่อนเลขหน้า (Footer)')
+
 @app.post('/format')
 async def format_file(file: UploadFile=File(...), config: str=Form('{}')):
-    cfg=json.loads(config); raw=await read_docx_upload(file); payload={}
+    cfg=json.loads(config); _require_footer_text(cfg, ('canva','spine','saddle')); raw=await read_docx_upload(file); payload={}
     for edition,suffix in [('canva','Canva'),('spine','SpinePrint'),('saddle','SaddleStitch')]:
         ecfg={**cfg}
         if edition in cfg.get('margins',{}): ecfg.update(dict(zip(('top','bottom','inside','outside'),cfg['margins'][edition])))
@@ -957,7 +972,7 @@ async def format_file(file: UploadFile=File(...), config: str=Form('{}')):
 async def format_one(edition: str, file: UploadFile=File(...), config: str=Form('{}')):
     names={'canva':'Canva','spine':'SpinePrint','saddle':'SaddleStitch'}
     if edition not in names: raise HTTPException(404,'Unknown edition')
-    cfg=json.loads(config)
+    cfg=json.loads(config); _require_footer_text(cfg, (edition,))
     if edition in cfg.get('margins',{}): cfg.update(dict(zip(('top','bottom','inside','outside'),cfg['margins'][edition])))
     data=format_docx(await read_docx_upload(file),edition,cfg)
     filename=(cfg.get('filename') or 'book')+'_'+names[edition]+'.docx'
